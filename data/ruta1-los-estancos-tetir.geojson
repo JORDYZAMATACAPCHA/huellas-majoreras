@@ -3,20 +3,41 @@
   "properties": {
     "id": "ruta1",
     "nombre": "Parque Tecnológico – Los Estancos – Tetir",
-    "distancia_km": 9.4,
-    "desnivel_m": 120,
-    "dificultad": "Media",
+    "distancia_km": 4.5,
+    "desnivel_m": 100,
+    "dificultad": "Fácil",
     "pois": [
       { "nombre": "Parque Tecnológico (inicio)", "lat": 28.52365, "lon": -13.89290, "km": 0, "descripcion": "Punto de partida" },
-      { "nombre": "Cruce hacia Los Estancos", "lat": 28.532, "lon": -13.9035, "km": 1.8, "descripcion": "Paso hacia Los Estancos" },
-      { "nombre": "Los Estancos", "lat": 28.5435, "lon": -13.916, "km": 4.5, "descripcion": "Núcleo de Los Estancos" },
-      { "nombre": "Tetir", "lat": 28.5612, "lon": -13.9315, "km": 9.4, "descripcion": "Llegada a Tetir" }
+      { "nombre": "Los Estancos (cruce FV-219)", "lat": 28.52923, "lon": -13.90959, "km": 2.2, "descripcion": "Cruce con la FV-219 en Los Estancos" },
+      { "nombre": "Tetir", "lat": 28.532475, "lon": -13.9325011, "km": 4.5, "descripcion": "Llegada a Tetir" }
     ]
   },
   "geometry": {
     "type": "LineString",
     "coordinates": [
-      [-13.89290, 28.52365]
+      [-13.89290, 28.52365],
+      [-13.8935727, 28.5234954],
+      [-13.8940019, 28.5222793],
+      [-13.894592, 28.5224019],
+      [-13.8942916, 28.5232314],
+      [-13.8939804, 28.5240515],
+      [-13.8947744, 28.5242872],
+      [-13.8947664, 28.5244442],
+      [-13.894649, 28.5246104],
+      [-13.8943947, 28.5247651],
+      [-13.8943784, 28.5249599],
+      [-13.8946653, 28.5251232],
+      [-13.8951414, 28.5250659],
+      [-13.9125713, 28.5300949],
+      [-13.9224885, 28.53292],
+      [-13.924989, 28.5327274],
+      [-13.9284823, 28.5324072],
+      [-13.9292817, 28.5323404],
+      [-13.9299035, 28.5323404],
+      [-13.9304861, 28.532419],
+      [-13.9306908, 28.53253],
+      [-13.9311089, 28.532419],
+      [-13.9325011, 28.532475]
     ]
   }
 }

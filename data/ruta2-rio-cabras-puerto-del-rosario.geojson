@@ -10,7 +10,7 @@
       { "nombre": "Parque Tecnológico (inicio)", "lat": 28.52365, "lon": -13.89290, "km": 0, "descripcion": "Punto de partida" },
       { "nombre": "Tramo hacia Río Cabras", "lat": 28.517, "lon": -13.889, "km": 1.1, "descripcion": "Avance hacia el barranco" },
       { "nombre": "Barranco de Río Cabras", "lat": 28.51, "lon": -13.882, "km": 2.4, "descripcion": "Paso por Río Cabras" },
-      { "nombre": "Puerto del Rosario", "lat": 28.5004, "lon": -13.8627, "km": 5.6, "descripcion": "Llegada a Puerto del Rosario" }
+      { "nombre": "Puerto del Rosario", "lat": 28.4977, "lon": -13.859, "km": 5.6, "descripcion": "Llegada a Puerto del Rosario" }
     ]
   },
   "geometry": {

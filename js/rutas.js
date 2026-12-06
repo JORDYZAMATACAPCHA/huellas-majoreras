@@ -18,6 +18,7 @@ const conteo = document.getElementById('conteo');
 const sinResultados = document.getElementById('sin-resultados');
 
 const rutas = [];
+let seleccionada = null;
 
 function crearHitos(pois) {
   const contenedor = document.createElement('div');
@@ -38,7 +39,7 @@ function crearHitos(pois) {
   return contenedor;
 }
 
-function crearTarjeta(datos, capa, trazado) {
+function crearTarjeta(datos) {
   const li = document.createElement('li');
   li.className = 'route-card';
 
@@ -52,19 +53,60 @@ function crearTarjeta(datos, capa, trazado) {
   const boton = document.createElement('button');
   boton.type = 'button';
   boton.className = 'btn';
-  boton.textContent = 'Ver en el mapa';
-  boton.setAttribute('aria-label', `Ver en el mapa la ruta ${datos.nombre}`);
-  boton.addEventListener('click', () => {
-    map.fitBounds(capa.getBounds(), { padding: [30, 30] });
-    trazado.openPopup();
-  });
 
   li.append(titulo, meta);
   if (Array.isArray(datos.pois) && datos.pois.length > 0) {
     li.append(crearHitos(datos.pois));
   }
   li.append(boton);
-  return li;
+  return { item: li, boton };
+}
+
+function actualizarBoton(ruta, activo) {
+  ruta.boton.textContent = activo ? 'Quitar hitos del mapa' : 'Ver en el mapa';
+  ruta.boton.setAttribute(
+    'aria-label',
+    activo
+      ? `Quitar los hitos de la ruta ${ruta.datos.nombre} del mapa`
+      : `Ver en el mapa la ruta ${ruta.datos.nombre}`
+  );
+}
+
+function deseleccionar() {
+  if (!seleccionada) return;
+  map.removeLayer(seleccionada.hitos);
+  actualizarBoton(seleccionada, false);
+  seleccionada = null;
+}
+
+function seleccionar(ruta) {
+  deseleccionar();
+  ruta.hitos.addTo(map);
+  actualizarBoton(ruta, true);
+  seleccionada = ruta;
+  map.fitBounds(L.featureGroup([ruta.trazado, ruta.hitos]).getBounds(), { padding: [30, 30] });
+  ruta.trazado.openPopup();
+}
+
+function puntoEnRuta(coordenadas, km, kmFinal) {
+  const tramos = [];
+  let total = 0;
+  for (let i = 1; i < coordenadas.length; i++) {
+    const a = [coordenadas[i - 1][1], coordenadas[i - 1][0]];
+    const b = [coordenadas[i][1], coordenadas[i][0]];
+    const largo = map.distance(a, b);
+    tramos.push({ a, b, largo });
+    total += largo;
+  }
+  let objetivo = Math.min(Math.max(km / kmFinal, 0), 1) * total;
+  for (const t of tramos) {
+    if (objetivo <= t.largo) {
+      const f = t.largo === 0 ? 0 : objetivo / t.largo;
+      return [t.a[0] + (t.b[0] - t.a[0]) * f, t.a[1] + (t.b[1] - t.a[1]) * f];
+    }
+    objetivo -= t.largo;
+  }
+  return tramos[tramos.length - 1].b;
 }
 
 async function cargarRuta(archivo) {
@@ -78,18 +120,33 @@ async function cargarRuta(archivo) {
   });
   trazado.bindPopup(`<strong>${datos.nombre}</strong><br>${datos.distancia_km} km · ${datos.dificultad}`);
 
-  const marcadores = (datos.pois || []).map((poi) =>
-    L.circleMarker([poi.lat, poi.lon], {
+  const coords = geo.geometry.coordinates;
+  const kmFinal = Math.max(0, ...(datos.pois || []).map((p) => p.km));
+  const marcadores = (datos.pois || []).map((poi) => {
+    const punto = coords.length >= 2 && kmFinal > 0
+      ? puntoEnRuta(coords, poi.km, kmFinal)
+      : [poi.lat, poi.lon];
+    return L.circleMarker(punto, {
       radius: 7,
       color: '#1b1b1b',
       weight: 2,
       fillColor: '#ffbf00',
       fillOpacity: 1
-    }).bindTooltip(poi.nombre)
-  );
+    }).bindTooltip(poi.nombre);
+  });
+  const hitos = L.featureGroup(marcadores);
 
-  const capa = L.featureGroup([trazado, ...marcadores]);
-  return { datos, capa, item: crearTarjeta(datos, capa, trazado) };
+  const tarjeta = crearTarjeta(datos);
+  const ruta = { datos, trazado, hitos, item: tarjeta.item, boton: tarjeta.boton };
+  actualizarBoton(ruta, false);
+  ruta.boton.addEventListener('click', () => {
+    if (seleccionada === ruta) {
+      deseleccionar();
+    } else {
+      seleccionar(ruta);
+    }
+  });
+  return ruta;
 }
 
 function aplicarFiltros() {
@@ -104,10 +161,11 @@ function aplicarFiltros() {
       ruta.datos.distancia_km <= maximo;
     ruta.item.hidden = !cumple;
     if (cumple) {
-      capaRutas.addLayer(ruta.capa);
+      capaRutas.addLayer(ruta.trazado);
       visibles++;
     } else {
-      capaRutas.removeLayer(ruta.capa);
+      if (seleccionada === ruta) deseleccionar();
+      capaRutas.removeLayer(ruta.trazado);
     }
   }
 
