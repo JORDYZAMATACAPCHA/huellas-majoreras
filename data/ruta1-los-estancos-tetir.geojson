@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "properties": {
+    "id": "ruta1",
+    "nombre": "Parque Tecnológico – Los Estancos – Tetir",
+    "distancia_km": 9.4,
+    "desnivel_m": 120,
+    "dificultad": "Media"
+  },
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [-13.89290, 28.52365],
+      [-13.89700, 28.53100],
+      [-13.90300, 28.54000],
+      [-13.91200, 28.55200],
+      [-13.92200, 28.56500],
+      [-13.93300, 28.57800]
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huellas Majoreras · Rutas desde el Parque Tecnológico de Fuerteventura</title>
+  <meta name="description" content="Rutas a pie en Fuerteventura con mapa interactivo y geolocalización. Todas parten del Parque Tecnológico de Fuerteventura.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container">
+      <h1>Huellas Majoreras</h1>
+      <p>Rutas a pie desde el Parque Tecnológico de Fuerteventura</p>
+    </div>
+  </header>
+
+  <main id="contenido" class="container layout">
+    <section class="panel" aria-labelledby="titulo-rutas">
+      <h2 id="titulo-rutas">Rutas disponibles</h2>
+
+      <form class="filters" aria-label="Filtros de rutas" onsubmit="return false">
+        <div class="field">
+          <label for="filtro-dificultad">Dificultad</label>
+          <select id="filtro-dificultad">
+            <option value="todas">Todas</option>
+            <option value="Fácil">Fácil</option>
+            <option value="Media">Media</option>
+            <option value="Difícil">Difícil</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filtro-distancia">Distancia máxima: <output id="valor-distancia" for="filtro-distancia">30 km</output></label>
+          <input type="range" id="filtro-distancia" min="1" max="30" step="1" value="30">
+        </div>
+      </form>
+
+      <button type="button" id="btn-ubicacion" class="btn btn-block">Ver mi ubicación</button>
+      <p id="estado" class="status" role="status" aria-live="polite">Pulsa el botón para calcular tu distancia al punto de inicio.</p>
+
+      <p id="conteo" class="count" aria-live="polite"></p>
+      <ol id="lista-rutas" class="route-list" aria-label="Listado de rutas">
+        <li class="route-empty">Cargando rutas…</li>
+      </ol>
+      <p id="sin-resultados" class="route-empty" hidden>Ninguna ruta cumple los filtros seleccionados.</p>
+    </section>
+
+    <section class="map-section" aria-labelledby="titulo-mapa">
+      <h2 id="titulo-mapa" class="visually-hidden">Mapa interactivo</h2>
+      <div id="map" role="region" aria-label="Mapa interactivo de rutas. Hay una lista equivalente en texto junto al mapa." tabindex="0"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Mapas © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a> · Imágenes satélite © Esri</p>
+      <p>Rutas y contenidos bajo <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a> · Código bajo licencia MIT</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

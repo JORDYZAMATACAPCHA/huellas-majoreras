@@ -1,0 +1,14 @@
+{
+  "name": "huellas-majoreras",
+  "version": "1.0.0",
+  "description": "Rutas a pie geolocalizadas desde el Parque Tecnológico de Fuerteventura",
+  "scripts": {
+    "dev": "live-server --port=8000 --open=/",
+    "server": "live-server --port=8000 --no-browser"
+  },
+  "author": "Jordy Zamata",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "properties": {
+    "id": "ruta3",
+    "nombre": "Parque Tecnológico – Casillas del Ángel",
+    "distancia_km": 14.2,
+    "desnivel_m": 210,
+    "dificultad": "Difícil"
+  },
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [-13.89290, 28.52365],
+      [-13.91000, 28.51500],
+      [-13.94000, 28.50000],
+      [-13.96000, 28.48500],
+      [-13.97530, 28.47560]
+    ]
+  }
+}

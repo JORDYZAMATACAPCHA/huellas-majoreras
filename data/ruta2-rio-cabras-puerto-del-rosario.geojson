@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "properties": {
+    "id": "ruta2",
+    "nombre": "Parque Tecnológico – Barranco de Río Cabras – Puerto del Rosario",
+    "distancia_km": 5.6,
+    "desnivel_m": 45,
+    "dificultad": "Fácil"
+  },
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [-13.89290, 28.52365],
+      [-13.88900, 28.51700],
+      [-13.88200, 28.51000],
+      [-13.87000, 28.50400],
+      [-13.86270, 28.50040]
+    ]
+  }
+}
