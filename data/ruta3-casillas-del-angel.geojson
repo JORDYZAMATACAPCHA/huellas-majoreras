@@ -5,16 +5,19 @@
     "nombre": "Parque Tecnológico – Casillas del Ángel",
     "distancia_km": 14.2,
     "desnivel_m": 210,
-    "dificultad": "Difícil"
+    "dificultad": "Difícil",
+    "pois": [
+      { "nombre": "Parque Tecnológico (inicio)", "lat": 28.52365, "lon": -13.89290, "km": 0, "descripcion": "Punto de partida" },
+      { "nombre": "Salida hacia el interior", "lat": 28.51500, "lon": -13.91000, "km": 2.6, "descripcion": "Primer tramo hacia el interior" },
+      { "nombre": "Tramo intermedio", "lat": 28.50000, "lon": -13.94000, "km": 6.8, "descripcion": "Avance hacia Casillas del Ángel" },
+      { "nombre": "Casillas del Ángel", "lat": 28.47560, "lon": -13.97530, "km": 14.2, "descripcion": "Llegada a Casillas del Ángel" }
+    ]
   },
   "geometry": {
     "type": "LineString",
     "coordinates": [
-      [-13.89290, 28.52365],
-      [-13.91000, 28.51500],
-      [-13.94000, 28.50000],
-      [-13.96000, 28.48500],
-      [-13.97530, 28.47560]
+      [-13.89290, 28.52365]
+
     ]
   }
 }
