@@ -12,21 +12,21 @@
         "lat": 28.52365,
         "lon": -13.8929,
         "km": 0,
-        "descripcion": "Punto de partida"
+        "descripcion": "Punto de partida de todas las rutas"
       },
       {
         "nombre": "Barranco de Río Cabras",
         "lat": 28.4843,
         "lon": -13.92266,
         "km": 7.6,
-        "descripcion": "Punto más alejado del recorrido, junto al barranco"
+        "descripcion": "Paso por el Barranco de Río Cabras"
       },
       {
         "nombre": "Puerto del Rosario",
         "lat": 28.49977,
         "lon": -13.86285,
         "km": 15.2,
-        "descripcion": "Llegada a Puerto del Rosario"
+        "descripcion": "Final de la ruta en Puerto del Rosario"
       }
     ]
   },

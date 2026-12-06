@@ -7,15 +7,26 @@
     "desnivel_m": 150,
     "dificultad": "Media",
     "pois": [
-      { "nombre": "Parque Tecnológico (inicio)", "lat": 28.52365, "lon": -13.89290, "km": 0, "descripcion": "Punto de partida" },
-      { "nombre": "Punto 1 del KML (28.5233358, -13.8924738)", "lat": 28.5241466, "lon": -13.8921819, "km": 0.1, "descripcion": "Inicio del trazado en KML" },
-      { "nombre": "Punto 2 del KML (28.4918191, -13.9709634)", "lat": 28.4917979, "lon": -13.971001, "km": 11.4, "descripcion": "Final del trazado hacia Casillas del Ángel" }
+      {
+        "nombre": "Parque Tecnológico (inicio)",
+        "lat": 28.52365,
+        "lon": -13.8929,
+        "km": 0,
+        "descripcion": "Punto de partida de todas las rutas"
+      },
+      {
+        "nombre": "Casillas del Ángel",
+        "lat": 28.4917979,
+        "lon": -13.971001,
+        "km": 11.4,
+        "descripcion": "Final de la ruta en Casillas del Ángel"
+      }
     ]
   },
   "geometry": {
     "type": "LineString",
     "coordinates": [
-      [-13.89290, 28.52365],
+      [-13.8929, 28.52365],
       [-13.89218, 28.52415],
       [-13.89222, 28.52416],
       [-13.89261, 28.52427],

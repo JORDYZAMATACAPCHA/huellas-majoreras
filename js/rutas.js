@@ -9,16 +9,20 @@ const ARCHIVOS = [
 ];
 const COLORES = { 'Fácil': '#0b5d3b', 'Media': '#8a5a00', 'Difícil': '#8a1c1c' };
 
-const capaRutas = L.layerGroup().addTo(map);
 const lista = document.getElementById('lista-rutas');
 const selDificultad = document.getElementById('filtro-dificultad');
 const rango = document.getElementById('filtro-distancia');
 const valorDistancia = document.getElementById('valor-distancia');
 const conteo = document.getElementById('conteo');
 const sinResultados = document.getElementById('sin-resultados');
+const avisoMapa = document.getElementById('aviso-mapa');
 
 const rutas = [];
 let seleccionada = null;
+
+function avisar(texto) {
+  if (avisoMapa) avisoMapa.textContent = texto;
+}
 
 function crearHitos(pois) {
   const contenedor = document.createElement('div');
@@ -63,81 +67,84 @@ function crearTarjeta(datos) {
 }
 
 function actualizarBoton(ruta, activo) {
-  ruta.boton.textContent = activo ? 'Quitar hitos del mapa' : 'Ver en el mapa';
+  ruta.boton.textContent = activo ? 'Ocultar ruta del mapa' : 'Ver en el mapa';
+  ruta.boton.setAttribute('aria-pressed', String(activo));
   ruta.boton.setAttribute(
     'aria-label',
     activo
-      ? `Quitar los hitos de la ruta ${ruta.datos.nombre} del mapa`
+      ? `Ocultar del mapa la ruta ${ruta.datos.nombre}`
       : `Ver en el mapa la ruta ${ruta.datos.nombre}`
   );
+  ruta.item.classList.toggle('is-selected', activo);
 }
 
 function deseleccionar() {
   if (!seleccionada) return;
-  map.removeLayer(seleccionada.hitos);
+  map.removeLayer(seleccionada.capa);
   actualizarBoton(seleccionada, false);
+  avisar(`Ruta ${seleccionada.datos.nombre} oculta del mapa.`);
   seleccionada = null;
 }
 
 function seleccionar(ruta) {
   deseleccionar();
-  ruta.hitos.addTo(map);
+  ruta.capa.addTo(map);
   actualizarBoton(ruta, true);
   seleccionada = ruta;
-  map.fitBounds(L.featureGroup([ruta.trazado, ruta.hitos]).getBounds(), { padding: [30, 30] });
+  map.fitBounds(ruta.capa.getBounds(), { padding: [30, 30] });
   ruta.trazado.openPopup();
+  avisar(`Mostrando en el mapa la ruta ${ruta.datos.nombre}.`);
 }
 
-function puntoEnRuta(coordenadas, km, kmFinal) {
-  const tramos = [];
-  let total = 0;
+function medirRuta(coordenadas, pois) {
+  const acumulado = [0];
   for (let i = 1; i < coordenadas.length; i++) {
     const a = [coordenadas[i - 1][1], coordenadas[i - 1][0]];
     const b = [coordenadas[i][1], coordenadas[i][0]];
-    const largo = map.distance(a, b);
-    tramos.push({ a, b, largo });
-    total += largo;
+    acumulado.push(acumulado[i - 1] + map.distance(a, b));
   }
-  let objetivo = Math.min(Math.max(km / kmFinal, 0), 1) * total;
-  for (const t of tramos) {
-    if (objetivo <= t.largo) {
-      const f = t.largo === 0 ? 0 : objetivo / t.largo;
-      return [t.a[0] + (t.b[0] - t.a[0]) * f, t.a[1] + (t.b[1] - t.a[1]) * f];
-    }
-    objetivo -= t.largo;
-  }
-  return tramos[tramos.length - 1].b;
+  const aKm = (metros) => Math.round(metros / 100) / 10;
+  const hitos = pois.map((poi) => {
+    let mejor = 0;
+    let menor = Infinity;
+    coordenadas.forEach((c, i) => {
+      const d = map.distance([poi.lat, poi.lon], [c[1], c[0]]);
+      if (d < menor) {
+        menor = d;
+        mejor = i;
+      }
+    });
+    return { ...poi, km: aKm(acumulado[mejor]) };
+  });
+  return { distancia_km: aKm(acumulado[acumulado.length - 1]), pois: hitos };
 }
 
 async function cargarRuta(archivo) {
   const respuesta = await fetch(`data/${archivo}.geojson`);
   if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
   const geo = await respuesta.json();
-  const datos = geo.properties;
+  const coordenadas = geo.geometry.coordinates;
+  const datos = { ...geo.properties, ...medirRuta(coordenadas, geo.properties.pois || []) };
 
   const trazado = L.geoJSON(geo, {
     style: { color: COLORES[datos.dificultad] || '#0b5d3b', weight: 5 }
   });
   trazado.bindPopup(`<strong>${datos.nombre}</strong><br>${datos.distancia_km} km · ${datos.dificultad}`);
 
-  const coords = geo.geometry.coordinates;
-  const kmFinal = Math.max(0, ...(datos.pois || []).map((p) => p.km));
-  const marcadores = (datos.pois || []).map((poi) => {
-    const punto = coords.length >= 2 && kmFinal > 0
-      ? puntoEnRuta(coords, poi.km, kmFinal)
-      : [poi.lat, poi.lon];
-    return L.circleMarker(punto, {
+  const marcadores = (datos.pois || []).map((poi) =>
+    L.circleMarker([poi.lat, poi.lon], {
       radius: 7,
       color: '#1b1b1b',
       weight: 2,
       fillColor: '#ffbf00',
       fillOpacity: 1
-    }).bindTooltip(poi.nombre);
-  });
+    }).bindTooltip(poi.nombre)
+  );
   const hitos = L.featureGroup(marcadores);
+  const capa = L.featureGroup([trazado, hitos]);
 
   const tarjeta = crearTarjeta(datos);
-  const ruta = { datos, trazado, hitos, item: tarjeta.item, boton: tarjeta.boton };
+  const ruta = { datos, trazado, hitos, capa, item: tarjeta.item, boton: tarjeta.boton };
   actualizarBoton(ruta, false);
   ruta.boton.addEventListener('click', () => {
     if (seleccionada === ruta) {
@@ -161,11 +168,9 @@ function aplicarFiltros() {
       ruta.datos.distancia_km <= maximo;
     ruta.item.hidden = !cumple;
     if (cumple) {
-      capaRutas.addLayer(ruta.trazado);
       visibles++;
-    } else {
-      if (seleccionada === ruta) deseleccionar();
-      capaRutas.removeLayer(ruta.trazado);
+    } else if (seleccionada === ruta) {
+      deseleccionar();
     }
   }
 
@@ -194,3 +199,10 @@ export async function iniciarRutas() {
 
 selDificultad.addEventListener('change', aplicarFiltros);
 rango.addEventListener('input', aplicarFiltros);
+
+document.addEventListener('keydown', (evento) => {
+  if (evento.key !== 'Escape' || !seleccionada) return;
+  const destino = evento.target;
+  if (destino instanceof HTMLElement && ['SELECT', 'INPUT'].includes(destino.tagName)) return;
+  deseleccionar();
+});

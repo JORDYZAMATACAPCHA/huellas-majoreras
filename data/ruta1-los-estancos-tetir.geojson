@@ -7,16 +7,33 @@
     "desnivel_m": 60,
     "dificultad": "Fácil",
     "pois": [
-      { "nombre": "Parque Tecnológico (inicio)", "lat": 28.52365, "lon": -13.89290, "km": 0, "descripcion": "Punto de partida" },
-      { "nombre": "Punto 1 del KML (28.5233358, -13.8924738)", "lat": 28.5241466, "lon": -13.8921819, "km": 0.1, "descripcion": "Inicio del trazado en KML" },
-      { "nombre": "Punto 2 del KML (28.5275207, -13.9122814)", "lat": 28.5275336, "lon": -13.9124726, "km": 2.3, "descripcion": "Hito intermedio del trazado" },
-      { "nombre": "Punto 3 del KML (28.531814, -13.9336138)", "lat": 28.5317872, "lon": -13.9335858, "km": 5.1, "descripcion": "Final del trazado en KML" }
+      {
+        "nombre": "Parque Tecnológico (inicio)",
+        "lat": 28.52365,
+        "lon": -13.8929,
+        "km": 0,
+        "descripcion": "Punto de partida de todas las rutas"
+      },
+      {
+        "nombre": "Los Estancos",
+        "lat": 28.5275336,
+        "lon": -13.9124726,
+        "km": 2.3,
+        "descripcion": "Paso por la zona de Los Estancos"
+      },
+      {
+        "nombre": "Tetir",
+        "lat": 28.5317872,
+        "lon": -13.9335858,
+        "km": 5.1,
+        "descripcion": "Final de la ruta en Tetir"
+      }
     ]
   },
   "geometry": {
     "type": "LineString",
     "coordinates": [
-      [-13.89290, 28.52365],
+      [-13.8929, 28.52365],
       [-13.89218, 28.52415],
       [-13.89222, 28.52416],
       [-13.89261, 28.52427],
