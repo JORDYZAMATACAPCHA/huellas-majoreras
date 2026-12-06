@@ -8,16 +8,15 @@
     "dificultad": "Media",
     "pois": [
       { "nombre": "Parque Tecnológico (inicio)", "lat": 28.52365, "lon": -13.89290, "km": 0, "descripcion": "Punto de partida" },
-      { "nombre": "Cruce hacia Los Estancos", "lat": 28.53200, "lon": -13.90350, "km": 1.8, "descripcion": "Paso hacia Los Estancos" },
-      { "nombre": "Los Estancos", "lat": 28.54350, "lon": -13.91600, "km": 4.5, "descripcion": "Núcleo de Los Estancos" },
-      { "nombre": "Tetir", "lat": 28.56120, "lon": -13.93150, "km": 9.4, "descripcion": "Llegada a Tetir" }
+      { "nombre": "Cruce hacia Los Estancos", "lat": 28.532, "lon": -13.9035, "km": 1.8, "descripcion": "Paso hacia Los Estancos" },
+      { "nombre": "Los Estancos", "lat": 28.5435, "lon": -13.916, "km": 4.5, "descripcion": "Núcleo de Los Estancos" },
+      { "nombre": "Tetir", "lat": 28.5612, "lon": -13.9315, "km": 9.4, "descripcion": "Llegada a Tetir" }
     ]
   },
   "geometry": {
     "type": "LineString",
     "coordinates": [
       [-13.89290, 28.52365]
-
     ]
   }
 }
