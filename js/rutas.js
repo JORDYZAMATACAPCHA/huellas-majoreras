@@ -119,6 +119,37 @@ function medirRuta(coordenadas, pois) {
   return { distancia_km: aKm(acumulado[acumulado.length - 1]), pois: hitos };
 }
 
+function escaparXml(texto) {
+  return String(texto)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function crearGpx(datos, coordenadas) {
+  const waypoints = (datos.pois || [])
+    .map((p) => `<wpt lat="${p.lat}" lon="${p.lon}"><name>${escaparXml(p.nombre)}</name></wpt>`)
+    .join('');
+  const puntos = coordenadas
+    .map((c) => `<trkpt lat="${c[1]}" lon="${c[0]}"></trkpt>`)
+    .join('');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Huellas Majoreras" xmlns="http://www.topografix.com/GPX/1/1">${waypoints}<trk><name>${escaparXml(datos.nombre)}</name><trkseg>${puntos}</trkseg></trk></gpx>`;
+}
+
+function descargarGpx(datos, coordenadas) {
+  const blob = new Blob([crearGpx(datos, coordenadas)], { type: 'application/gpx+xml' });
+  const url = URL.createObjectURL(blob);
+  const enlace = document.createElement('a');
+  enlace.href = url;
+  enlace.download = `${datos.id}.gpx`;
+  document.body.append(enlace);
+  enlace.click();
+  enlace.remove();
+  URL.revokeObjectURL(url);
+}
+
 async function cargarRuta(archivo) {
   const respuesta = await fetch(`data/${archivo}.geojson`);
   if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
@@ -144,6 +175,15 @@ async function cargarRuta(archivo) {
   const capa = L.featureGroup([trazado, hitos]);
 
   const tarjeta = crearTarjeta(datos);
+
+  const botonGpx = document.createElement('button');
+  botonGpx.type = 'button';
+  botonGpx.className = 'btn btn-secondary';
+  botonGpx.textContent = 'Descargar GPX';
+  botonGpx.setAttribute('aria-label', `Descargar en GPX la ruta ${datos.nombre}`);
+  botonGpx.addEventListener('click', () => descargarGpx(datos, coordenadas));
+  tarjeta.item.append(botonGpx);
+
   const ruta = { datos, trazado, hitos, capa, item: tarjeta.item, boton: tarjeta.boton };
   actualizarBoton(ruta, false);
   ruta.boton.addEventListener('click', () => {

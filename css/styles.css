@@ -195,6 +195,10 @@ output { white-space: nowrap; }
 .leaflet-control-attribution a { color: #1b1b1b; }
 .leaflet-container a { color: #07412a; }
 
+.btn-secondary { color: var(--color-primary); background: var(--color-surface); }
+.btn-secondary:hover { color: var(--color-on-primary); }
+.route-card .btn { margin: 0 var(--sp-2) var(--sp-2) 0; }
+
 @media (max-width: 47.99rem) {
   #map { height: 50vh; }
   .route-card .btn { width: 100%; }
