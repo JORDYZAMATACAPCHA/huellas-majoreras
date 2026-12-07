@@ -2,6 +2,8 @@
 
 import { map, INICIO } from './mapa.js';
 
+const DISTANCIA_MAXIMA_ENCUADRE = 30000;
+
 const estado = document.getElementById('estado');
 
 let marcadorUsuario = null;
@@ -24,6 +26,9 @@ export function iniciarGeolocalizacion() {
   vigilancia = navigator.geolocation.watchPosition(
     (posicion) => {
       const punto = [posicion.coords.latitude, posicion.coords.longitude];
+      const metros = map.distance(punto, INICIO);
+      const km = (metros / 1000).toFixed(2);
+
       if (!marcadorUsuario) {
         marcadorUsuario = L.circleMarker(punto, {
           radius: 9,
@@ -32,12 +37,18 @@ export function iniciarGeolocalizacion() {
           fillColor: '#ffffff',
           fillOpacity: 1
         }).addTo(map).bindTooltip('Tu posición');
-        map.fitBounds(L.latLngBounds([punto, INICIO]), { padding: [40, 40] });
+        if (metros <= DISTANCIA_MAXIMA_ENCUADRE) {
+          map.fitBounds(map.getBounds().extend(punto), { padding: [40, 40] });
+        }
       } else {
         marcadorUsuario.setLatLng(punto);
       }
-      const km = (map.distance(punto, INICIO) / 1000).toFixed(2);
-      mostrarEstado(`Estás a ${km} km del Parque Tecnológico.`);
+
+      mostrarEstado(
+        metros <= DISTANCIA_MAXIMA_ENCUADRE
+          ? `Estás a ${km} km del Parque Tecnológico.`
+          : `Estás a ${km} km del Parque Tecnológico, fuera de la zona de las rutas. El mapa no se mueve.`
+      );
     },
     (error) => {
       navigator.geolocation.clearWatch(vigilancia);
