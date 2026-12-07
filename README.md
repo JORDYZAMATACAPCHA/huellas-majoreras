@@ -7,7 +7,7 @@ Todas las rutas parten del Parque Tecnológico de Fuerteventura
 ## Enlaces
 
 - Demo (HTTPS): https://github.com/JORDYZAMATACAPCHA/huellas-majoreras
-- Diseño en Figma (solo lectura): https://www.figma.com/board/DLE3s0owVqfeigVcLoh8Cr/A3.1-Plataforma-Web-de-Rutas-a-Pie-Geolocalizadas-desde-el-Parque-Tecnol%C3%B3gico-de-Fuerteventura?node-id=0-1&p=f&t=wyJ1Yz8g8Nlj9cGQ-0
+- Diseño en Figma (solo lectura): https://www.figma.com/design/9nYAvSFxTMweKzT3VJ6Phd/Huellas-Majoreras?node-id=2-4&p=f&t=bjuJ8pXHtmfDvTV7-0
 
 ## Funciones
 
