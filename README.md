@@ -4,10 +4,12 @@ Aplicación web interactiva para explorar rutas de senderismo en Fuerteventura.
 Todas las rutas parten del Parque Tecnológico de Fuerteventura
 (Lat 28.52365, Lon -13.89290).
 
+
 ## Enlaces
 
-- Demo (HTTPS): https://github.com/JORDYZAMATACAPCHA/huellas-majoreras
-- Diseño en Figma (solo lectura): https://www.figma.com/design/9nYAvSFxTMweKzT3VJ6Phd/Huellas-Majoreras?node-id=2-4&p=f&t=bjuJ8pXHtmfDvTV7-0
+- Repositorio: https://github.com/JORDYZAMATACAPCHA/huellas-majoreras
+- Demo (HTTPS): https://jordyzamatacapcha.github.io/huellas-majoreras/
+- Diseño en Figma (solo lectura): https://www.figma.com/design/9nYAvSFxTMweKzT3VJ6Phd/Huellas-Majoreras?node-id=2-4&t=Y4rsSLrdqpgWB6uB-1
 
 ## Funciones
 
